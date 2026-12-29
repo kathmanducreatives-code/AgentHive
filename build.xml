@@ -1,0 +1,17 @@
+<project name="AgentHive" default="run" basedir=".">
+    <target name="clean"><delete dir="build"/></target>
+    <target name="compile">
+        <mkdir dir="build/classes"/>
+        <javac srcdir="src" destdir="build/classes" release="17"
+               encoding="UTF-8" includeantruntime="false"/>
+    </target>
+    <target name="run" depends="compile">
+        <java classname="main.Main" classpath="build/classes" fork="true" failonerror="true"/>
+    </target>
+    <target name="jar" depends="compile">
+        <mkdir dir="build/dist"/>
+        <jar destfile="build/dist/AgentHive.jar" basedir="build/classes">
+            <manifest><attribute name="Main-Class" value="main.Main"/></manifest>
+        </jar>
+    </target>
+</project>
